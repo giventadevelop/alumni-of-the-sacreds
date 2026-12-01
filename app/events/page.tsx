@@ -1,6 +1,6 @@
 'use client';
 
-import { events, eventEndIso, isCurrentEvent, todayIsoDate } from '../components/UpcomingEvents';
+import { alumniCalendarHref, events, eventEndIso, isCurrentEvent, todayIsoDate } from '../components/UpcomingEvents';
 import { useMemo, useState } from 'react';
 import { matchesQuery } from '@/components/admin/AdminListSearchCombobox';
 import { PublicListingSearch } from '@/components/public/PublicListSearchCombobox';
@@ -69,7 +69,9 @@ export default function EventsPage() {
     eventEndIso(b).localeCompare(eventEndIso(a))
   );
 
-  const EventCard = ({ event }: { event: (typeof events)[0] }) => (
+  const EventCard = ({ event }: { event: (typeof events)[0] }) => {
+    const calendarHref = alumniCalendarHref(event);
+    return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
       <div className="md:flex">
         {/* Image Section */}
@@ -108,11 +110,22 @@ export default function EventsPage() {
                 <p className="text-gray-800">{event.contact}</p>
               </div>
             )}
+            {calendarHref ? (
+              <a
+                href={calendarHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-sm font-semibold text-blue-700 underline-offset-2 hover:underline"
+              >
+                Add to Calendar
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
     </div>
-  );
+    );
+  };
 
   return (
     <div className="bg-gray-50 min-h-screen py-12">

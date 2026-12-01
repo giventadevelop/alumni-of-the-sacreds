@@ -34,6 +34,24 @@ export function isCurrentEvent(event: Event, today = todayIsoDate()): boolean {
   return Boolean(end) && end >= today;
 }
 
+function nextCalendarDay(iso: string) {
+  const [year, month, day] = iso.split('T')[0].split('-').map(Number);
+  const date = new Date(year, (month || 1) - 1, day || 1);
+  date.setDate(date.getDate() + 1);
+  return `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+}
+
+/** All-day Google Calendar link. These listings have a date and no start time. */
+export function alumniCalendarHref(event: Event): string | null {
+  if (!event.date || !isCurrentEvent(event)) return null;
+  const start = event.date.split('T')[0].replace(/-/g, '');
+  const end = nextCalendarDay(event.endDate || event.date);
+  const text = encodeURIComponent(event.title);
+  const details = encodeURIComponent(event.contact || '');
+  const location = encodeURIComponent(event.location || '');
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}&location=${location}`;
+}
+
 export const events: Event[] = [
   {
     id: 2,
@@ -128,11 +146,13 @@ export default function UpcomingEvents() {
               setIsLastSlide(swiper.isEnd);
             }}
           >
-            {publishedEvents.map((event) => (
+            {publishedEvents.map((event) => {
+              const calendarHref = alumniCalendarHref(event);
+              return (
               <SwiperSlide key={event.id}>
                 {!isLastSlide && (
-                  <Link href="/events" className="block h-full">
-                    <div className="block p-2 h-full">
+                  <div className="relative block p-2 h-full">
+                    <Link href="/events" className="block h-full">
                       <div className="relative h-full rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
                         {/* Full color background image */}
                         <img
@@ -152,8 +172,19 @@ export default function UpcomingEvents() {
                           </p>
                         </div>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                    {calendarHref ? (
+                      <a
+                        href={calendarHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="absolute bottom-5 right-5 z-10 rounded bg-white/95 px-2 py-1 text-xs font-semibold text-gray-900 shadow"
+                        onClick={(eventClick) => eventClick.stopPropagation()}
+                      >
+                        Add to Calendar
+                      </a>
+                    ) : null}
+                  </div>
                 )}
                 {isLastSlide && (
                   <div className="block p-2 h-full">
@@ -174,12 +205,23 @@ export default function UpcomingEvents() {
                         <p className="text-xs text-gray-200">
                           {formatDate(event.date)}
                         </p>
+                        {calendarHref ? (
+                          <a
+                            href={calendarHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 self-start rounded bg-white/95 px-2 py-1 text-xs font-semibold text-gray-900"
+                          >
+                            Add to Calendar
+                          </a>
+                        ) : null}
                       </div>
                     </div>
                   </div>
                 )}
               </SwiperSlide>
-            ))}
+              );
+            })}
             <div className="swiper-button-prev !w-8 !h-8 !bg-white !rounded-full !shadow-md after:!text-sm after:!text-gray-600"></div>
             <div className="swiper-button-next !w-8 !h-8 !bg-white !rounded-full !shadow-md after:!text-sm after:!text-gray-600"></div>
           </Swiper>
