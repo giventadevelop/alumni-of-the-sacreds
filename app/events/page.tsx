@@ -4,6 +4,7 @@ import { alumniCalendarHref, events, eventEndIso, isCurrentEvent, todayIsoDate }
 import { useMemo, useState } from 'react';
 import { matchesQuery } from '@/components/admin/AdminListSearchCombobox';
 import { PublicListingSearch } from '@/components/public/PublicListSearchCombobox';
+import PageBanner from '../components/PageBanner';
 
 export default function EventsPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -128,9 +129,9 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8 text-center">Events</h1>
+    <div className="bg-gray-50 min-h-screen">
+      <PageBanner title="Events" subtitle="Alumni meets, celebrations, and gatherings at the school." />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
         <PublicListingSearch
           label="Search events"

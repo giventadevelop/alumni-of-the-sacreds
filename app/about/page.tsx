@@ -1,13 +1,10 @@
-import Image from 'next/image';
+import PageBanner from '../components/PageBanner';
 
 export default function AboutPage() {
   return (
+    <>
+    <PageBanner title="About Us" subtitle="The alumni association of Sacred Heart English Medium HSS, Moolamattom." />
     <div className="container mx-auto px-4 py-8">
-      {/* Page Title */}
-      <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-gray-800">About Us</h1>
-        <div className="w-24 h-1 bg-orange-500 mx-auto mt-4"></div>
-      </div>
 
       <div className="space-y-12 border-2 border-gray-200 rounded-lg p-8 shadow-sm">
         {/* Main Content */}
@@ -177,5 +174,6 @@ export default function AboutPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

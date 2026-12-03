@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageBanner from '../components/PageBanner';
 
 export const metadata: Metadata = {
   title: 'Terms of Use | Alumni Of The Sacreds',
@@ -9,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-gray-50 py-12">
-      <article className="mx-auto max-w-3xl space-y-6 px-4 text-gray-800 sm:px-6">
-        <h1 className="text-3xl font-bold text-gray-900">Terms of Use</h1>
+    <div className="bg-gray-50">
+      <PageBanner title="Terms of Use" />
+      <article className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-gray-800 sm:px-6">
         <p>
           This website is published by Alumni Of The Sacreds, the alumni association of Sacred Heart
           English Medium Higher Secondary School, Moolamattom, Kerala 685 589, India. By using the site

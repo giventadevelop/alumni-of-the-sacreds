@@ -6,6 +6,7 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { matchesQuery } from '@/components/admin/AdminListSearchCombobox';
 import { PublicListingSearch } from '@/components/public/PublicListSearchCombobox';
+import PageBanner from '../components/PageBanner';
 
 // Gallery data
 const galleryData = {
@@ -212,8 +213,8 @@ export default function Gallery() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <PageBanner title="Our Gallery" subtitle="Photos from alumni gatherings, the golden jubilee, and school life." />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl font-bold text-center mb-12">Our Gallery</h1>
 
         <PublicListingSearch
           label="Search galleries"

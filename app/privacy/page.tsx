@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageBanner from '../components/PageBanner';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Alumni Of The Sacreds',
@@ -9,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-gray-50 py-12">
-      <article className="mx-auto max-w-3xl space-y-6 px-4 text-gray-800 sm:px-6">
-        <h1 className="text-3xl font-bold text-gray-900">Privacy Policy</h1>
+    <div className="bg-gray-50">
+      <PageBanner title="Privacy Policy" />
+      <article className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-gray-800 sm:px-6">
         <p>
           This policy describes how Alumni Of The Sacreds handles information on this website. Alumni Of
           The Sacreds is the alumni association of Sacred Heart English Medium Higher Secondary School
