@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
@@ -7,9 +8,27 @@ import { ADSENSE_CLIENT } from "@/lib/adsense";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
+const ALUMNI_DESC =
+  'Alumni association of Sacred Heart English Medium Higher Secondary School Moolamattom';
+const ALUMNI_OG_IMAGE = '/images/logo.png';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.thesacreds.org'),
   title: 'Alumni Of The Sacreds',
-  description: 'Alumni association of Sacred Heart English Medium Higher Secondary School Moolamattom',
+  description: ALUMNI_DESC,
+  openGraph: {
+    type: 'website',
+    siteName: 'Alumni Of The Sacreds',
+    title: 'Alumni Of The Sacreds',
+    description: ALUMNI_DESC,
+    images: [{ url: ALUMNI_OG_IMAGE, alt: 'Alumni Of The Sacreds logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Alumni Of The Sacreds',
+    description: ALUMNI_DESC,
+    images: [ALUMNI_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({
