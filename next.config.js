@@ -21,6 +21,7 @@ const nextConfig = {
   },
   // Enable new features in Next.js 15
   experimental: {
+    agentUpgrade: 'security',
     optimizePackageImports: ['@radix-ui/react-icons', '@heroicons/react', 'lucide-react'],
     optimizeCss: true,
     appDir: true,
